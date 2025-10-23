@@ -1,0 +1,17 @@
+{
+    "source_file": "us_hts.csv",
+    "source_type": "csv",
+    "canonical_table": "canonical_duty_rates",
+    "column_mappings": {
+        "HTS Number": "hs_code",
+        "Indent": "hs_code_level",
+        "Description": "hs_code_description",
+        "Unit of Quantity": "unit_of_measure",
+        "General Rate of Duty": "duty_rate_raw_text",
+        "Special Rate of Duty": "source_conditions_raw",
+        "Column 2 Rate of Duty": "origin_description_raw"
+    },
+    "static_columns": {
+        "destination_country_iso": "US"
+    }
+}

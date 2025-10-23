@@ -1,0 +1,23 @@
+
+canonical_duty_rates:
+  staging_duty_rates:
+    field_mappings:
+      hs_code: hs_code
+      duty_rate_raw_text: [ad_valorem_percent, specific_min, specific_max, currency_code]
+      tariff_treatment_code: treatment_code
+      origin_description_raw: origin_group_code
+      unit_of_measure: unit_of_measure
+    normalization:
+      hs_code: strip_dots_dashes
+      treatment_code: uppercase
+      origin_group_code: uppercase
+      unit_of_measure: lowercase
+  staging_hs_codes:
+    field_mappings:
+      hs_code: hs_code
+      hs_code_description: description
+    defaults:
+      description: No description available
+    normalization:
+      hs_code: strip_dots_dashes
+      description: collapse_whitespace

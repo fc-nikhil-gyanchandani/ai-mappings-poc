@@ -1,0 +1,67 @@
+{
+    "EU Trade agreements.csv": {
+        "canonical_country_origin_groups": {
+            "status": "success",
+            "file_stats": {
+                "rows": 79,
+                "columns": 3,
+                "file_size_kb": 6.7099609375,
+                "file_type": ".csv"
+            },
+            "description": "The file contains data on trade agreements between the European Union and various countries or regions. The main subjects are the countries or regions involved in these agreements, and the data captures the type of agreement in place, such as Stabilisation and Association Agreements or Customs Unions, along with the status indicating when each agreement came into force. This dataset provides an overview of the EU's trade relationships and the timeline of their implementation.",
+            "mapping": {
+                "Country (Region)": "member_country_name_raw",
+                "Agreement": "origin_group_name_raw",
+                "Status": "origin_group_name_raw_2"
+            },
+            "static_columns": {
+                "destination_country_iso2": "EU",
+                "currency_code": "EUR"
+            },
+            "mapping_stats": {
+                "total_columns": 3,
+                "mapped_columns": 3,
+                "unmapped_columns": 0,
+                "mapping_rate": "100.0%"
+            },
+            "processed_at": "2025-10-23T13:55:52.719024"
+        }
+    },
+    "eu-duties-import-01-99.csv": {
+        "canonical_duty_rates": {
+            "status": "success",
+            "file_stats": {
+                "rows": 135640,
+                "columns": 12,
+                "file_size_kb": 16403.703125,
+                "file_type": ".csv"
+            },
+            "description": "The file contains data on import duties within the European Union, detailing tariff rates and regulations applied to various goods. The main subjects are the goods being imported, identified by their unique codes, and the associated import duty measures, including additional codes, order numbers, and applicable time frames. The dataset captures information such as the origin of goods, types of measures applied, legal bases for these measures, specific duty rates, and relevant codes indicating the origin and measure types.",
+            "mapping": {
+                "Goods code": "hs_code",
+                "Add code": null,
+                "Order No.": "statistical_code",
+                "Start date": "effective_start_date",
+                "End date": "effective_end_date",
+                "RED_IND": null,
+                "Origin": "origin_description_raw",
+                "Measure type": "tariff_treatment_code",
+                "Legal base": "source_conditions_raw",
+                "Duty": "duty_rate_raw_text",
+                "Origin code": "tariff_treatment_code",
+                "Meas. type code": "measure_type_raw_2"
+            },
+            "static_columns": {
+                "destination_country_iso": "EU",
+                "currency_code": "EUR"
+            },
+            "mapping_stats": {
+                "total_columns": 12,
+                "mapped_columns": 11,
+                "unmapped_columns": 1,
+                "mapping_rate": "91.7%"
+            },
+            "processed_at": "2025-10-23T13:55:58.760784"
+        }
+    }
+}

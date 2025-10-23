@@ -1,0 +1,91 @@
+{
+  "hs_codes_chapter_24.csv": {
+    "canonical_duty_rates": {
+      "status": "success",
+      "file_stats": {
+        "rows": 47,
+        "columns": 6,
+        "file_size_kb": 4.5830078125,
+        "file_type": ".csv"
+      },
+      "description": "The file \"hs_codes_chapter_24.csv\" contains data related to tariff classifications and rates for tobacco products. The main subjects are different types of unmanufactured tobacco and tobacco refuse, each identified by a unique reference number and statistical code. The dataset captures information on the unit of measurement, detailed descriptions of the goods, applicable tariff rates, and any relevant tariff concession orders.",
+      "mapping": {
+        "Reference Number": "hs_code",
+        "Statistical Code": "statistical_code",
+        "Unit": "unit_of_measure",
+        "Goods": "hs_code_description",
+        "Rate#": "duty_rate_raw_text",
+        "Tariff concession orders": "source_conditions_raw"
+      },
+      "static_columns": {
+        "destination_country_iso": "AU",
+        "currency_code" : "AUD"
+      },
+      "mapping_stats": {
+        "total_columns": 6,
+        "mapped_columns": 6,
+        "unmapped_columns": 0,
+        "mapping_rate": "100.0%"
+      },
+      "processed_at": "2025-10-23T14:27:33.483563"
+    }
+  },
+  "hs_codes_chapter_7.csv": {
+    "canonical_duty_rates": {
+      "status": "success",
+      "file_stats": {
+        "rows": 120,
+        "columns": 6,
+        "file_size_kb": 8.58984375,
+        "file_type": ".csv"
+      },
+      "description": "The file contains data related to tariff classifications for agricultural goods, specifically focusing on Chapter 7, which pertains to vegetables. The main entities are different types of vegetables, with detailed descriptions such as \"POTATOES, FRESH OR CHILLED,\" further categorized by their use, like \"Seed\" or \"Other.\" The information captured includes reference numbers, statistical codes, measurement units, applicable tariff rates, and any relevant tariff concession orders, providing a comprehensive overview of tariff-related details for these goods.",
+      "mapping": {
+        "Reference Number": "hs_code",
+        "Statistical Code": "statistical_code",
+        "Unit": "unit_of_measure",
+        "Goods": "hs_code_description",
+        "Rate#": "duty_rate_raw_text",
+        "Tariff concession orders": "source_conditions_raw"
+      },
+      "static_columns": {
+        "destination_country_iso": "AU",
+        "currency_code" : "AUD"
+      },
+      "mapping_stats": {
+        "total_columns": 6,
+        "mapped_columns": 6,
+        "unmapped_columns": 0,
+        "mapping_rate": "100.0%"
+      },
+      "processed_at": "2025-10-23T14:27:42.595081"
+    }
+  },
+  "tariff-treatments.csv": {
+    "canonical_country_origin_groups": {
+      "status": "success",
+      "file_stats": {
+        "rows": 246,
+        "columns": 3,
+        "file_size_kb": 16.587890625,
+        "file_type": ".csv"
+      },
+      "description": "The file contains data on tariff treatments related to various countries, specifically focusing on their classification within certain groups. The main subjects are countries, identified by their names and abbreviations, and the information captured pertains to their designation as Forum Island Countries in terms of tariff treatment. This dataset provides insights into how these countries are categorized for tariff purposes within a specific regional context.",
+      "mapping": {
+        "Country": "member_country_name_raw",
+        "Abbreviation": "member_country_code_raw",
+        "tariff_treatment": "origin_group_name_raw"
+      },
+      "static_columns": {
+        "destination_country_iso2": "AU"
+      },
+      "mapping_stats": {
+        "total_columns": 3,
+        "mapped_columns": 3,
+        "unmapped_columns": 0,
+        "mapping_rate": "100.0%"
+      },
+      "processed_at": "2025-10-23T14:27:45.274976"
+    }
+  }
+}

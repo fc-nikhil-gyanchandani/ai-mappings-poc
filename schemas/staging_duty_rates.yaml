@@ -1,0 +1,187 @@
+duty_rates_stg:
+    description: Duty rates by HS code, treatment, and origin group including ad
+      valorem % and/or specific duties (staging)
+    domain_context: Landed Cost Calculation
+    extraction_perspective: "Senior Customs Agent: Extracting duty rates based on HS
+      code, treatment, and origin group, considering ad valorem percentages
+      and/or specific duties."
+    primary_key:
+      - destination_country_iso
+      - origin_group_code
+      - hs_code
+      - treatment_code
+    key_fields:
+      - hs_code
+      - treatment_code
+      - origin_group_code
+    fields:
+      - name: destination_country_iso
+        dtype: string
+        required: true
+        regex: ^[A-Z]{2}$
+        normalize: upper
+        hints:
+          - Destination Country
+          - Country ISO2
+        examples:
+          - US
+          - CA
+          - MX
+          - GB
+          - DE
+          - FR
+          - JP
+          - AU
+        extraction_rules:
+          - Field must be a valid ISO 3166-1 alpha-2 country code.
+          - Normalize to uppercase.
+      - name: origin_group_code
+        dtype: string
+        required: true
+        normalize: upper
+        hints:
+          - Origin Group Code
+          - Origin group identifier
+        examples:
+          - MFN
+          - AUT
+          - UST
+          - MXT
+          - CIAT
+          - CT
+        extraction_rules:
+          - Field must be a valid origin group code.
+          - Normalize to uppercase.
+      - name: hs_code
+        dtype: string
+        required: true
+        regex: ^[0-9]{6,10}$
+        normalize: strip_leading_zeros
+        hints:
+          - HS Code
+          - Tariff Code
+        examples:
+          - "0101210000"
+        extraction_rules:
+          - Field must be a numeric string of 6 to 10 digits.
+          - Strip leading zeros.
+      - name: treatment_code
+        dtype: string
+        required: true
+        normalize: upper
+        hints:
+          - Treatment Code
+          - Tariff Treatment
+          - Program code
+        examples:
+          - MFN
+          - General Tariff
+          - AUT
+          - UST
+          - MXT
+        extraction_rules:
+          - Field must be a valid treatment code.
+          - Normalize to uppercase.
+      - name: ad_valorem_percent
+        dtype: number
+        units: percent
+        required: false
+        range:
+          - 0
+          - 100
+        hints:
+          - Ad Valorem Duty
+          - Duty %
+          - Percentage rate
+        examples:
+          - "0.0"
+          - "35.0"
+        extraction_rules:
+          - If present, must be a number between 0 and 100.
+          - Represents the ad valorem duty rate as a percentage.
+      - name: specific_min
+        dtype: number
+        units: currency
+        required: false
+        range:
+          - 0
+          - 1000000
+        hints:
+          - Specific duty minimum
+          - Min duty amount
+        examples:
+          - "0.0000"
+        extraction_rules:
+          - If present, must be a number between 0 and 1,000,000.
+          - Represents the minimum specific duty amount.
+      - name: specific_max
+        dtype: number
+        units: currency
+        required: false
+        range:
+          - 0
+          - 1000000
+        hints:
+          - Specific duty maximum
+          - Max duty amount
+        examples:
+          - "0.0000"
+        extraction_rules:
+          - If present, must be a number between 0 and 1,000,000.
+          - Represents the maximum specific duty amount.
+      - name: currency_code
+        dtype: string
+        required: false
+        regex: ^[A-Z]{3}$
+        normalize: upper
+        hints:
+          - Currency
+          - ISO 4217 code
+        examples:
+          - USD
+          - CAD
+          - EUR
+          - GBP
+          - JPY
+          - AUD
+        extraction_rules:
+          - If present, must be a valid ISO 4217 currency code.
+          - Normalize to uppercase.
+          - First, attempt to extract the currency from the text.
+          - If no currency is mentioned in the provided chunks, use the value
+            for 'currency_code' from the 'defaults' section of the user prompt.
+          - When using the default value from the prompt, no evidence is
+            required for this field.
+      - name: unit_of_measure
+        dtype: string
+        required: false
+        hints:
+          - Unit of Measure
+          - Basis unit (kg, L, piece)
+        examples:
+          - kg
+          - unit
+        extraction_rules:
+          - If specific_min or specific_max are present, this field is required.
+          - Indicates the unit of measure for the specific duty.
+    business_rules:
+      - hs_code must be a numeric string of 6 to 10 digits. Determines tariff
+        classification.
+      - ad_valorem_percent must be between 0 and 100 if present.
+      - specific_min must be less than or equal to specific_max if both are
+        present.
+      - currency_code must be a valid ISO 4217 currency code if present.
+      - unit_of_measure is required if specific_min or specific_max are present.
+    record_grouping_logic: Each unique combination of destination_country_iso,
+      origin_group_code, hs_code, and treatment_code represents a distinct duty
+      rate.
+    ingestion_gate:
+      binary_rules:
+        - required_fields_present
+        - no_constraint_violations
+      quality_thresholds:
+        coverage_min: 1
+        mean_confidence_min: 0.95
+    evidence_rules:
+      min_spans_per_field: 1
+      require_page_numbers: true

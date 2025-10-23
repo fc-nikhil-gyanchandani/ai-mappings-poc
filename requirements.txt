@@ -1,0 +1,7 @@
+pandas
+pyarrow
+PyYAML
+pandera
+beautifulsoup4
+lxml
+markdownify

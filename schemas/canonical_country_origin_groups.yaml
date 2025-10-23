@@ -1,0 +1,37 @@
+table_name: canonical_country_origin_groups
+columns:
+  - name: 'source_file'
+    data_type: 'TEXT'
+    is_nullable: false
+    description: 'The full path or unique name of the source file from which the record was extracted. Essential for data lineage.'
+    example: 'data/input/UK/uk_trade_agreements.html'
+
+  - name: 'destination_country_iso2'
+    data_type: 'VARCHAR(2)'
+    is_nullable: false
+    description: 'The 2-letter ISO code of the destination country that defines this group relationship (e.g., the UK defines its relationship with CPTPP members).'
+    example: ['CA', 'AU', 'UK', 'EU', 'US']
+
+  - name: 'origin_group_name_raw'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The full, raw, un-standardized name of the trade bloc, agreement, or country group as it appears in the source. Can be a long sentence or NULL if not available.'
+    example: ['CARIFORUM-UK economic partnership agreement', 'Part 1 - Forum Island Countries', 'The United States has comprehensive free trade agreements...']
+
+  - name: 'origin_group_code_raw'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The raw code, abbreviation, or acronym for the group, if available in the source. Can be extracted from headers, text, or be NULL.'
+    example: ['MFN', 'GPT', 'CPTPP', 'DC', 'CARIFORUM']
+
+  - name: 'member_country_name_raw'
+    data_type: 'TEXT'
+    is_nullable: false
+    description: 'The full, raw, un-standardized name of the country or place that is a member of the group, as it appears in the source.'
+    example: ['South Korea', 'Antigua and Barbuda', 'Côte d’Ivoire', 'Afghanistan']
+
+  - name: 'member_country_code_raw'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The raw code or abbreviation for the member country, if available in the source. Can be NULL.'
+    example: ['KR', 'AG', 'CK', 'AF']

@@ -1,0 +1,66 @@
+hs_codes_stg:
+    description: Harmonized System (HS) codes with short descriptions (staging)
+    domain_context: Landed Cost Calculation
+    extraction_perspective: "Senior Customs Agent: Extracting HS codes to determine
+      applicable tariff rates, trade regulations, and import/export restrictions
+      for specific goods."
+    primary_key:
+      - hs_code
+    key_fields:
+      - hs_code
+    fields:
+      - name: hs_code
+        dtype: string
+        required: true
+        regex: ^[0-9]{6,10}$
+        normalize: none
+        hints:
+          - HS Code
+          - Tariff Code
+          - Customs Code
+          - Harmonized Code
+        examples:
+          - "0101210000"
+          - "0102210090"
+          - "0102290010"
+          - "0102290090"
+          - "0101290010"
+        extraction_rules:
+          - Field must be a numeric string of 6 to 10 digits.
+          - If leading zeros are present, strip them.
+          - Verify against official HS code nomenclature if possible.
+      - name: description
+        dtype: string
+        required: true
+        normalize: collapse_whitespace
+        hints:
+          - Description
+          - Goods Description
+          - HS Description
+        examples:
+          - Pure-bred breeding animals
+          - Other
+          - Dairy
+          - For slaughter
+          - For racing
+        extraction_rules:
+          - Extract the complete description of the goods associated with the HS
+            code.
+          - Remove any leading or trailing whitespace.
+          - Ensure it aligns with the extracted HS code.
+    business_rules:
+      - hs_code must be a numeric string of 6 to 10 digits. Determines the
+        correct tariff classification.
+      - description must not be empty. Provides the description of the goods for
+        customs declaration and validation.
+    record_grouping_logic: Each unique hs_code represents one distinct record.
+    ingestion_gate:
+      binary_rules:
+        - required_fields_present
+        - no_constraint_violations
+      quality_thresholds:
+        coverage_min: 1
+        mean_confidence_min: 0.95
+    evidence_rules:
+      min_spans_per_field: 1
+      require_page_numbers: true

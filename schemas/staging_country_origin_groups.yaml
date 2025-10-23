@@ -1,0 +1,66 @@
+country_origin_groups_stg:
+    description: Maps an origin country (ISO2, country name, or placeholder) to an
+      origin_group_code used in tariff/treatment logic (staging)
+    domain_context: Landed Cost Calculation
+    extraction_perspective: "Senior Customs Agent: Mapping origin countries to
+      specific origin groups for tariff/treatment logic. Handles ISO2 codes,
+      full names, and placeholders."
+    primary_key:
+      - country_iso
+      - origin_group_code
+    key_fields:
+      - country_iso
+      - origin_group_code
+    fields:
+      - name: country_iso
+        dtype: string
+        required: true
+        regex: ^[A-Z]{2}$
+        normalize: upper
+        hints:
+          - Country ISO2 Code
+        examples:
+          - AF
+          - AL
+          - DZ
+          - AS
+          - AI
+          - AW
+        extraction_rules:
+          - You MUST map the full country name found in the source text to its corresponding two-letter ISO 3166-1 alpha-2 code.
+          - Output ONLY the two-letter code.
+          - Normalize to uppercase.
+      - name: origin_group_code
+        dtype: string
+        required: true
+        regex: ^[A-Z][A-Z \-]{1,10}$
+        normalize: upper
+        hints:
+          - Origin Group Code
+          - Grouping used by treatments
+        examples:
+          - MFN
+          - CCCT
+          - CPTPT
+          - CEUT
+          - GENERAL TARIFF
+        extraction_rules:
+          - Field must be a valid origin group code.
+          - Normalize to uppercase.
+    business_rules:
+      - country_iso must not be empty.
+      - origin_group_code must not be empty.
+      - if country_iso is ISO2 code, it exists in countries_stg
+      - origin_group_code exists in origin_groups_stg.
+    record_grouping_logic: Each unique combination of country_iso and
+      origin_group_code represents one distinct mapping.
+    ingestion_gate:
+      binary_rules:
+        - required_fields_present
+        - no_constraint_violations
+      quality_thresholds:
+        coverage_min: 1
+        mean_confidence_min: 0.95
+    evidence_rules:
+      min_spans_per_field: 1
+      require_page_numbers: true

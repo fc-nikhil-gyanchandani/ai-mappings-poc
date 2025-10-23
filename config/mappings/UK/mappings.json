@@ -1,0 +1,76 @@
+{
+    "UK trade agreements in effect.csv": {
+      "canonical_country_origin_groups": {
+        "status": "success",
+        "file_stats": {
+          "rows": 80,
+          "columns": 4,
+          "file_size_kb": 8.3369140625,
+          "file_type": ".csv"
+        },
+        "description": "This dataset contains information about the trade agreements the United Kingdom has in effect with various countries as of 2023. The main subjects are the countries with which the UK has trade agreements, detailing the type of agreement, how each agreement was enacted (either through full ratification or provisional application), and the total trade value in millions of pounds for 2023. This data provides insights into the economic relationships and trade volumes between the UK and its international partners.",
+        "mapping": {
+          "Country": "member_country_name_raw",
+          "Agreement": "origin_group_name_raw",
+          "Entry into effect mechanism": null,
+          "Total UK trade, 2023 (\u00a3 million)": null
+        },
+        "mapping_stats": {
+          "total_columns": 4,
+          "mapped_columns": 2,
+          "unmapped_columns": 2,
+          "mapping_rate": "50.0%"
+        },
+        "processed_at": "2025-10-23T14:28:22.642764"
+      }
+    },
+    "uk-measures-as-defined.csv": {
+      "canonical_duty_rates": {
+        "status": "success",
+        "file_stats": {
+          "rows": 82826,
+          "columns": 24,
+          "file_size_kb": 29246.9287109375,
+          "file_type": ".csv"
+        },
+        "description": "The file \"uk-measures-as-defined.csv\" contains data related to trade tariffs and regulations for commodities in the UK. The main subjects are commodities, identified by unique codes and descriptions, and the measures applied to them, such as tariff rates and additional regulatory codes. The dataset captures detailed information about each commodity, including its description, the types of measures imposed, duty expressions, and the effective dates of these measures, providing a comprehensive overview of trade regulations.",
+        "mapping": {
+          "id": null,
+          "commodity__sid": null,
+          "commodity__code": "hs_code",
+          "commodity__indent": "hs_code_level",
+          "commodity__description": "hs_code_description",
+          "measure__sid": null,
+          "measure__type__id": "tariff_treatment_code",
+          "measure__type__description": "measure_type_raw",
+          "measure__additional_code__code": "statistical_code",
+          "measure__additional_code__description": null,
+          "measure__duty_expression": "duty_rate_raw_text",
+          "measure__effective_start_date": "effective_start_date",
+          "measure__effective_end_date": "effective_end_date",
+          "measure__reduction_indicator": null,
+          "measure__footnotes": "source_conditions_raw",
+          "measure__conditions": "source_conditions_raw_2",
+          "measure__geographical_area__sid": null,
+          "measure__geographical_area__id": "tariff_treatment_code",
+          "measure__geographical_area__description": "origin_description_raw",
+          "measure__excluded_geographical_areas__ids": null,
+          "measure__excluded_geographical_areas__descriptions": null,
+          "measure__quota__order_number": null,
+          "measure__regulation__id": null,
+          "measure__regulation__url": null
+        },
+        "static_columns": {
+                "destination_country_iso": "UK",
+                "currency_code": "GBP"
+            },
+        "mapping_stats": {
+          "total_columns": 24,
+          "mapped_columns": 12,
+          "unmapped_columns": 12,
+          "mapping_rate": "50.0%"
+        },
+        "processed_at": "2025-10-23T14:28:53.254340"
+      }
+    }
+  }

@@ -1,0 +1,67 @@
+{
+  "TPHS_pivoted.csv": {
+    "canonical_duty_rates": {
+      "status": "success",
+      "file_stats": {
+        "rows": 292589,
+        "columns": 12,
+        "file_size_kb": 32580.1279296875,
+        "file_type": ".csv"
+      },
+      "description": "The dataset contains information on tariff rates for various goods, detailing their classifications and effective dates. The main entities include specific tariff codes, descriptions of the goods, and associated rates, along with additional attributes such as changes in rates and footnotes. This data captures essential details about trade regulations, including the nature of the products and any relevant changes over time, which can be critical for analysis in international trade and economics.",
+      "mapping": {
+        "TARIFF": "hs_code",
+        "EFF_DATE": "effective_start_date",
+        "CHANGE": "duty_rate_raw_text",
+        "SUB_CHAP": "hs_code_description",
+        "DESC1": "hs_code_description",
+        "DESC2": "hs_code_description",
+        "DESC2_2": "hs_code_description",
+        "DESC2_3": "hs_code_description",
+        "DESC3": "hs_code_description",
+        "FOOTNOTE": "source_conditions_raw",
+        "UOM": "unit_of_measure",
+        "row_id": null,
+        "tariff_treatment": "tariff_treatment_code",
+        "rate": "duty_rate_raw_text"
+      },
+      "static_columns": {
+        "destination_country_iso": "CA"
+      },
+      "mapping_stats": {
+        "total_columns": 14,
+        "mapped_columns": 12,
+        "unmapped_columns": 2,
+        "mapping_rate": "85.7%"
+      },
+      "processed_at": "2025-10-23T13:51:35.170847"
+    }
+  },
+  "tariff_treatments.csv": {
+    "canonical_country_origin_groups": {
+      "status": "success",
+      "file_stats": {
+        "rows": 468,
+        "columns": 3,
+        "file_size_kb": 9.19140625,
+        "file_type": ".csv"
+      },
+      "description": "The dataset contains information about tariff treatments applied to various countries. The main entities are the countries listed, and the dataset captures the type of tariff treatment (such as Most Favored Nation, or MFN) and whether it is applicable to each country. Overall, it provides insights into international trade policies and the status of tariff agreements across different nations.",
+      "mapping": {
+        "Country Name": "member_country_name_raw",
+        "tariff_treatment": "origin_group_code_raw",
+        "applicable": null
+      },
+      "static_columns": {
+        "destination_country_iso": "CA"
+      },
+      "mapping_stats": {
+        "total_columns": 3,
+        "mapped_columns": 2,
+        "unmapped_columns": 1,
+        "mapping_rate": "66.7%"
+      },
+      "processed_at": "2025-10-23T13:51:48.071550"
+    }
+  }
+}

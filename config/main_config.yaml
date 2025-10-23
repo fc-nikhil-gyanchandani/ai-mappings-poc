@@ -1,0 +1,14 @@
+# config/main_config.yaml
+paths:
+  input_data_dir: 'data/input/'
+  output_data_dir: 'data/output/'
+  preprocessed_data_dir: 'data/preprocessed/'
+  mappings_dir: 'config/mappings/'
+  schemas_dir: 'schemas/'
+
+available_countries:
+  - 'CA'
+  - 'AU'
+  - 'UK'
+  - 'EU'
+  - 'US'

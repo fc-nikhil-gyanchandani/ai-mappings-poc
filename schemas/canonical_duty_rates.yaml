@@ -1,0 +1,104 @@
+table_name: canonical_duty_rates
+description: >
+  A harmonized, intermediate staging table for raw trade measures. This table's 
+  purpose is to be a faithful, structured representation of data extracted from 
+  source files, with minimal to no transformations applied. It is expected to 
+  contain inconsistent, redundant, or "dirty" data that will be cleaned in a 
+  subsequent transformation stage.
+
+columns:
+  - name: 'source_file'
+    data_type: 'TEXT'
+    is_nullable: false
+    description: 'The full path or unique name of the source file from which the record was extracted. Essential for data lineage and traceability.'
+    example: 'data/input/CA/ca_tariff.csv'
+
+  - name: 'destination_country_iso'
+    data_type: 'VARCHAR(2)'
+    is_nullable: false
+    description: 'The 2-letter ISO 3166-1 alpha-2 code of the destination country for which this measure applies. Usually a hardcoded value from the mapping file.'
+    example: ['CA', 'AU', 'GB']
+
+  - name: 'hs_code'
+    data_type: 'TEXT'
+    is_nullable: false
+    description: 'The Harmonized System (HS) code for the product, extracted exactly as it appears in the source file. Can have variable length and format.'
+    example: ['0101.21.00', '6115.96.00.10', '0703']
+
+  - name: 'hs_code_level'
+    data_type: 'INTEGER'
+    is_nullable: true
+    description: 'The hierarchical level of the HS code, often derived during parsing (e.g., from indentation or code length). Provides structural context.'
+    example: [8, 10, 4]
+
+  - name: 'parent_hs_code'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The direct parent HS code in the hierarchy, derived by the parser. NULL for top-level codes.'
+    example: '0101'
+
+  - name: 'hs_code_description'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The raw text description of the product or HS code as it appears in the source file.'
+    example: 'Pure-bred breeding animals'
+
+  - name: 'tariff_treatment_code'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'A raw or semi-standardized code representing the specific tariff treatment (e.g., MFN, UST, CPTPT, DC). Extracted directly from the source.'
+    example: ['MFN', 'UST', 'DC', 'DCS']
+
+  - name: 'measure_type_raw'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The raw, unprocessed text from the source describing the type of measure. Can be the same as duty_rate_raw_text if mapped that way.'
+    example: ['Third country duty', 'Tariff preference', '5% DC:4%']
+
+  - name: 'origin_description_raw'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The raw, unprocessed text from the source describing the geographical area or country group to which the measure applies.'
+    example: ['ERGA OMNES', 'CPTPP All Members', 'GSP-EBA']
+
+  - name: 'duty_rate_raw_text'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The exact, un-parsed text of the duty rate. This field captures the original data perfectly before any cleaning or splitting.'
+    example: ['5%', 'Free', '1.2c/kg', '10% DCS:4%']
+
+  - name: 'statistical_code'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'A national-level statistical tracking code, if provided as a separate field in the source.'
+    example: '48'
+
+  - name: 'unit_of_measure'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The unit of measure required for customs declarations (e.g., Number, Pairs, kg), if specified in the source.'
+    example: ['No', 'PAR', 'kg', 't']
+
+  - name: 'effective_start_date'
+    data_type: 'TEXT' # Stored as TEXT because source formats are inconsistent (e.g., '04/01/21 00:00:00')
+    is_nullable: true
+    description: 'The raw text of the date from which the measure is effective. Stored as raw text to preserve original format.'
+    example: '04/01/21 00:00:00'
+
+  - name: 'effective_end_date'
+    data_type: 'TEXT' # Stored as TEXT for consistency
+    is_nullable: true
+    description: 'The raw text of the date on which the measure expires. NULL if it is ongoing.'
+    example: '31/12/2025'
+
+  - name: 'source_conditions_raw'
+    data_type: 'TEXT'
+    is_nullable: true
+    description: 'The raw, unprocessed text of any conditions, footnotes, or special requirements attached to the measure.'
+    example: 'Requires Certificate of Origin Form A'
+
+  - name: 'extraction_timestamp'
+    data_type: 'DATETIME'
+    is_nullable: false
+    description: 'The UTC timestamp of when the record was parsed and inserted into the staging table.'
+    example: '2023-10-27T10:30:00Z'
